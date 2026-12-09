@@ -24,6 +24,7 @@ public class FormularioController {
     @FXML private ComboBox<String> cmbTipo;
     @FXML private ComboBox<Plan> cmbPlan;
     @FXML private Label lblError;
+    @FXML private Label lblMensualidad;
 
     private int idSocio = 0;     // 0 = socio nuevo (la BD le asignará el id)
     private Socio resultado;     // queda en null si el usuario cancela
@@ -32,6 +33,32 @@ public class FormularioController {
     public void initialize() {
         cmbTipo.getItems().addAll("Regular", "Estudiante");
         lblError.setText("");
+
+        // Cada vez que cambia el tipo o el plan, se recalcula la mensualidad
+        cmbTipo.valueProperty().addListener((observable, anterior, nuevo) -> actualizarMensualidad());
+        cmbPlan.valueProperty().addListener((observable, anterior, nuevo) -> actualizarMensualidad());
+        actualizarMensualidad();
+    }
+
+    /** Muestra cuánto pagará el socio antes de guardar. */
+    private void actualizarMensualidad() {
+        String tipo = cmbTipo.getValue();
+        Plan plan = cmbPlan.getValue();
+        if (tipo == null || plan == null) {
+            lblMensualidad.setText("Mensualidad: elige tipo y plan");
+            return;
+        }
+        // Objeto temporal solo para preguntarle su mensualidad (polimorfismo)
+        Socio vistaPrevia = crearSocio(tipo, idSocio, "", 0, plan);
+        lblMensualidad.setText("Mensualidad: $" + vistaPrevia.calcularMensualidad());
+    }
+
+    /** Crea la subclase que corresponde al tipo elegido. */
+    private Socio crearSocio(String tipo, int id, String nombre, int edad, Plan plan) {
+        if (tipo.equals("Estudiante")) {
+            return new SocioEstudiante(id, nombre, edad, plan);
+        }
+        return new SocioRegular(id, nombre, edad, plan);
     }
 
     /** Datos que recibe desde la ventana principal. */
@@ -89,11 +116,7 @@ public class FormularioController {
         }
 
         // ----- Datos válidos: se crea la subclase que corresponde -----
-        if (tipo.equals("Estudiante")) {
-            resultado = new SocioEstudiante(idSocio, nombre, edad, plan);
-        } else {
-            resultado = new SocioRegular(idSocio, nombre, edad, plan);
-        }
+        resultado = crearSocio(tipo, idSocio, nombre, edad, plan);
         cerrarVentana();
     }
 
