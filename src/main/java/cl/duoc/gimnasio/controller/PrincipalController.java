@@ -101,6 +101,13 @@ public class PrincipalController {
 
     // ---------------- Botones (onAction="#..." en el FXML) ----------------
 
+    /** Borra el texto del buscador; el listener del filtro vuelve a mostrar todos los socios. */
+    @FXML
+    private void onLimpiarFiltro() {
+        txtFiltro.clear();
+        txtFiltro.requestFocus();
+    }
+
     @FXML
     private void onNuevo() {
         Socio nuevo = abrirFormulario(null);
