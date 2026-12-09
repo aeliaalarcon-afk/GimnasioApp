@@ -24,7 +24,7 @@ public class SocioDAOMariaDB implements SocioDAO {
             "SELECT s.id_socio, s.nombre, s.edad, s.tipo, "
             + "p.id_plan, p.nombre AS nombre_plan, p.precio_mensual "
             + "FROM socio s JOIN plan p ON s.id_plan = p.id_plan "
-            + "ORDER BY s.id_socio";
+            + "ORDER BY s.nombre";
 
     private static final String SQL_INSERTAR =
             "INSERT INTO socio (nombre, edad, tipo, id_plan) VALUES (?, ?, ?, ?)";
