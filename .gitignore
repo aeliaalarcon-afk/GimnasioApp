@@ -1,0 +1,11 @@
+# Compilación de Maven (se genera solo, no se sube)
+target/
+
+# Configuración local de IntelliJ IDEA
+.idea/
+*.iml
+out/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

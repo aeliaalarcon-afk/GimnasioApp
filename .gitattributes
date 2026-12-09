@@ -1,0 +1,4 @@
+# Normaliza los saltos de línea entre Windows y otros sistemas
+* text=auto
+*.bat text eol=crlf
+*.png binary
