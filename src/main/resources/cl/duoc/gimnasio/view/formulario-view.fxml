@@ -37,6 +37,9 @@
         <ComboBox fx:id="cmbPlan" prefWidth="240.0" promptText="Elige un plan" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
     </GridPane>
 
+    <!-- Vista previa: cuánto pagará el socio según tipo y plan (polimorfismo) -->
+    <Label fx:id="lblMensualidad" style="-fx-font-weight: bold;"/>
+
     <!-- Aquí aparece el mensaje de validación en rojo -->
     <Label fx:id="lblError" wrapText="true" style="-fx-text-fill: #c62828;"/>
 
