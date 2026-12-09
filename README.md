@@ -56,4 +56,4 @@ docs/                                MER, diagrama de clases y diagrama de capas
 ## Integrantes
 
 - Alejandro Elia
-- _Integrante 2_
+- Victor Cortes
