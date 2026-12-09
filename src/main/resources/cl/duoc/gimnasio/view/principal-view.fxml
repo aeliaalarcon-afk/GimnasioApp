@@ -23,6 +23,7 @@
             <HBox alignment="CENTER_LEFT" spacing="8.0">
                 <Label text="Buscar:"/>
                 <TextField fx:id="txtFiltro" prefWidth="320.0" promptText="Escribe un nombre, tipo o plan..."/>
+                <Button text="Limpiar" onAction="#onLimpiarFiltro"/>
             </HBox>
         </VBox>
     </top>
