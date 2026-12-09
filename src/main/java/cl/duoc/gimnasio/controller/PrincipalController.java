@@ -14,6 +14,7 @@ import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
@@ -42,6 +43,8 @@ public class PrincipalController {
     @FXML private TableColumn<Socio, String> colPlan;
     @FXML private TableColumn<Socio, Integer> colMensualidad;
     @FXML private Label lblResumen;
+    @FXML private Button btnEditar;
+    @FXML private Button btnEliminar;
 
     private GimnasioRepository repository;
 
@@ -66,6 +69,10 @@ public class PrincipalController {
                 new SimpleObjectProperty<>(celda.getValue().calcularMensualidad()));
 
         tablaSocios.setItems(sociosFiltrados);
+
+        // Editar y Eliminar solo se activan cuando hay una fila seleccionada
+        btnEditar.disableProperty().bind(tablaSocios.getSelectionModel().selectedItemProperty().isNull());
+        btnEliminar.disableProperty().bind(tablaSocios.getSelectionModel().selectedItemProperty().isNull());
 
         // Filtro en tiempo real: cada vez que cambia el texto, se vuelve a filtrar
         txtFiltro.textProperty().addListener((observable, textoAnterior, textoNuevo) -> aplicarFiltro(textoNuevo));

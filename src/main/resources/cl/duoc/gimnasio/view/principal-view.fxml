@@ -53,8 +53,8 @@
             </padding>
             <HBox spacing="8.0">
                 <Button text="Nuevo" onAction="#onNuevo" prefWidth="100.0"/>
-                <Button text="Editar" onAction="#onEditar" prefWidth="100.0"/>
-                <Button text="Eliminar" onAction="#onEliminar" prefWidth="100.0"/>
+                <Button fx:id="btnEditar" text="Editar" onAction="#onEditar" prefWidth="100.0"/>
+                <Button fx:id="btnEliminar" text="Eliminar" onAction="#onEliminar" prefWidth="100.0"/>
             </HBox>
             <Label fx:id="lblResumen" text="Resumen"/>
         </VBox>
