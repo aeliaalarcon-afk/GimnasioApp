@@ -57,3 +57,5 @@ docs/                                MER, diagrama de clases y diagrama de capas
 
 - Alejandro Elia
 - Victor Cortes
+- Joaquin Maciel
+  
